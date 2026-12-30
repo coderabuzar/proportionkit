@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proportion Calculator Widget | ProportionKit</title><meta name="description" content="Embeddable proportion calculator widget by ProportionKit."><link rel="canonical" href="https://proportionkit.site/embed-widget"><meta name="robots" content="noindex">
+<style>
+:root{--navy:#16283c;--stone:#f4f1ea;--card:#fffdf8;--steel:#3d6b99;--ink:#1d2733;--muted:#5b6b7a;--line:#ddd5c6;--accent:#c96f2e}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--stone);color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:#f4f1ea;padding:18px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:bold;letter-spacing:.5px}.logo span{color:#e8a15c}
+nav a{color:#dbe6f2;text-decoration:none;margin-left:18px;font-family:Arial,sans-serif;font-size:14px;white-space:nowrap}nav a:hover{color:#fff;text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 10px}h1{font-size:42px;line-height:1.15;margin:0 0 12px;color:var(--navy)}h2{color:var(--navy);margin-top:36px}h3{color:var(--navy)}
+.lede{font-size:19px;color:var(--muted);max-width:720px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin:26px 0;box-shadow:0 4px 18px rgba(22,40,60,.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+label{font-family:Arial,sans-serif;font-size:13px;font-weight:bold;color:var(--muted);display:block;margin-bottom:6px}
+input,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:9px;font-size:18px;background:#fff;font-family:Arial,sans-serif}
+input:focus,textarea:focus{outline:2px solid var(--steel);border-color:var(--steel)}
+button{background:var(--steel);color:#fff;border:0;padding:13px 26px;border-radius:9px;font-size:16px;cursor:pointer;font-family:Arial,sans-serif;margin-top:16px}
+button:hover{background:var(--navy)}button.secondary{background:transparent;color:var(--steel);border:1.5px solid var(--steel)}
+.result{margin-top:20px;background:#eef3f8;border-left:5px solid var(--steel);padding:16px 20px;border-radius:0 10px 10px 0;font-size:18px;display:none}
+.result b{color:var(--navy);font-size:22px}.steps{font-family:Arial,sans-serif;font-size:15px;color:var(--muted);white-space:pre-line;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--steel)}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:15px;margin:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;background:var(--card)}th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}th{background:var(--navy);color:#fff;font-family:Arial,sans-serif;font-size:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0}.faq summary{font-weight:bold;cursor:pointer;color:var(--navy)}
+footer{background:var(--navy);color:#c9d6e4;padding:34px 0;margin-top:56px;font-family:Arial,sans-serif;font-size:14px}footer a{color:#e8a15c;text-decoration:none;margin-right:16px}
+@media(max-width:640px){h1{font-size:32px}nav a{margin-left:0;margin-right:14px}}
+</style><!-- ANALYTICS: paste GA4 (gtag.js) + Microsoft Clarity tags here before launch; IDs intentionally not set -->
+</head><body style="background:#fffdf8"><main class="wrap" style="padding-top:18px">
+<h2 style="margin-top:0">Proportion Calculator</h2><p>Solve A : B = C : D — leave one blank.</p>
+<div class="tool" style="margin:12px 0"><div class="grid">
+<div><label>A</label><input id="a" type="number" step="any" value="3"></div><div><label>B</label><input id="b" type="number" step="any" value="4"></div>
+<div><label>C</label><input id="c" type="number" step="any" value="9"></div><div><label>D</label><input id="d" type="number" step="any" placeholder="x"></div></div>
+<button onclick="solve()">Solve</button><div class="result" id="out"></div></div>
+<p style="font-family:Arial,sans-serif;font-size:13px">Free tool: <a href="https://proportionkit.site/" target="_blank" rel="noopener">Proportion Calculator</a> by ProportionKit</p>
+</main><script>
+const f=x=>{if(!isFinite(x))return x;let r=parseFloat(x.toPrecision(12));return r};
+function show(h,s){const o=document.getElementById('out');o.style.display='block';o.innerHTML=h+(s?'<div class="steps">'+s+'</div>':'')}
+function num(id){const v=document.getElementById(id).value.trim();return v===''?null:parseFloat(v)}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+document.querySelectorAll('.tool input,.tool select').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('.tool button').click()}))
+</script><script>function solve(){let v=[num('a'),num('b'),num('c'),num('d')],names=['A','B','C','D'];
+let miss=v.map((x,i)=>x===null?i:-1).filter(i=>i>=0);
+if(miss.length!==1)return show('<b>Leave exactly one box blank</b>');
+let m=miss[0],[a,b,c,d]=v;if(b===0||d===0)return show('<b>B and D cannot be zero</b>');
+let ans=[b*c/d,a*d/c,a*d/b,b*c/a][m];v[m]=f(ans);
+show(`<b>${names[m]} = ${f(ans)}</b>`,`Cross-multiply: A × D = B × C, then divide to isolate ${names[m]}.`)}</script>
+</body></html>

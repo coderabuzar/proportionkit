@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://proportionkit.site/sitemap.xml
